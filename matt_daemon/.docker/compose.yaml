@@ -1,0 +1,22 @@
+services:
+  test_docker:
+    build:
+      dockerfile: Dockerfile
+    container_name: mattdaemon
+    image: debian_md:1.0
+    volumes:
+      - src:/MD/
+    command: sleep infinity
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    init: true
+
+
+volumes:
+  src:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ../files
